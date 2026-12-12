@@ -41,11 +41,12 @@ export function glassesPage(layout: Layout, prefs: Preferences, view: View, now:
   }))
   const offset = Math.min(view.offset, Math.max(0, markets.length - visibleRows))
   const rows = markets.slice(offset, offset + visibleRows)
-  const scope = view.all ? 'All' : 'Selected'
+  // First-look test: 'Selected 1–5/6' read as a selection and the clock's time zone was unclear.
+  const scope = view.all ? 'All' : 'Mine'
   const range = markets.length > visibleRows
-    ? ` ${offset + 1}–${offset + rows.length}/${markets.length}`
+    ? ` ${offset + 1}–${offset + rows.length} of ${markets.length}`
     : ` ${markets.length}`
-  const footer = `${formatClock(now, tz, prefs.hour12)} · ${scope}${range} · Info only`
+  const footer = `${formatClock(now, tz, prefs.hour12)} here · ${scope}${range} · Info only`
   const calendar = rows.some(row => markers(row.state).includes('?'))
   const hours = rows.some(row => row.state.hoursUnknown)
   const note = [calendar && '? Calendar unknown', hours && '* Close time unknown'].filter(Boolean).join(' · ')
@@ -87,7 +88,7 @@ export function glassesPage(layout: Layout, prefs: Preferences, view: View, now:
       column(3, 'status', 115, 100, 'STATE', rows.map(row => compactStatus[row.state.status] + markers(row.state))),
       column(4, 'remaining', 217, 222, 'NEXT EVENT', rows.map(({ state }) =>
         state.next ? formatEvent(state.next, tz, prefs.hour12) : 'close time unknown')),
-      column(5, 'localtime', 445, 123, 'LOCAL', rows.map(row => formatClock(now, row.exchange.tz, false))),
+      column(5, 'localtime', 445, 123, 'MKT TIME', rows.map(row => formatClock(now, row.exchange.tz, false))),
       text(6, 'notes', 12, 222, 552, 30, rows.length ? note : empty),
     )
   }

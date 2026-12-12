@@ -11,7 +11,7 @@ const glass = (layout, all = false, offset = 0) =>
 test('A has a populated opening screen and all default markets', () => {
   const page = glass('A')
   assert.match(page.textObject[0].content, /^NEXT · /)
-  assert.match(page.textObject.at(-1).content, /00:00 · Selected 1–5\/6 · Info only/)
+  assert.match(page.textObject.at(-1).content, /00:00 here · Mine 1–5 of 6 · Info only/)
   const rows = page.textObject.filter(text => text.containerName.startsWith('row'))
   assert.deepEqual(rows.map(text => text.content.split(' ')[0]), ['NYSE', 'LSE', 'XETRA', 'HKEX', 'ASX'])
 })
@@ -23,7 +23,7 @@ test('C renders four columns and moves a bounded window through all markets', ()
   assert.match(table.textObject[1].content, /KRX/)
   assert.match(table.textObject[2].content, /STATE/)
   assert.match(table.textObject[3].content, /NEXT EVENT/)
-  assert.match(table.textObject[4].content, /LOCAL/)
+  assert.match(table.textObject[4].content, /MKT TIME/)
   assert.doesNotMatch(table.textObject[1].content, /JPX/)
 })
 
