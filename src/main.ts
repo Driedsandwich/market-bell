@@ -49,7 +49,9 @@ function serialized<T>(task: () => Promise<T>): Promise<T> {
 
 function send(task: () => Promise<unknown>) {
   void serialized(task).catch(error => {
-    if (!glassesStatus.textContent) console.error('Glasses update failed', error)
+    console.error(`Glasses update failed: ${error instanceof Error ? error.message : String(error)}`)
+    // Resynchronise: the next render rebuilds the whole page instead of patching text that may not have arrived.
+    rendered = undefined
     glassesStatus.textContent = 'Could not update the glasses.'
   })
 }
@@ -134,15 +136,34 @@ async function boot() {
     if (result !== StartUpPageCreateResult.success) throw new Error(`Page creation failed (${result})`)
     rendered = first
   } catch (error) {
-    console.error('Could not create the glasses page', error)
-    glassesStatus.textContent = 'Could not open the glasses page.'
+    // A reloaded WebView finds the glasses page already created: take it over with a rebuild instead.
+    let tookOver = false
+    try {
+      tookOver = await timed(bridge.rebuildPageContainer(first))
+      if (tookOver) rendered = first
+    } catch (rebuildError) {
+      console.error('Could not rebuild the glasses page', rebuildError)
+    }
+    if (!tookOver) {
+      console.error('Could not create the glasses page', error)
+      glassesStatus.textContent = 'Could not open the glasses page.'
+    }
   }
   pageStarted = true
 
   let tickQueued = false
+  let tickStartedAt = 0
   const timer = setInterval(() => {
+    if (tickQueued && Date.now() - tickStartedAt > 8000) {
+      // A bridge call never settled: release the queue so the clock keeps moving, and rebuild the page.
+      console.error('Glasses update stalled; rebuilding the page')
+      queue = Promise.resolve()
+      rendered = undefined
+      tickQueued = false
+    }
     if (!active || tickQueued) return
     tickQueued = true
+    tickStartedAt = Date.now()
     send(async () => {
       try {
         await render()
