@@ -1,6 +1,6 @@
 # Market Bell
 
-An Even Hub app for Even G2 smart glasses. Market Bell shows which of the world's stock exchanges are open right now, and how long until the next opening or closing bell. It is an information tool only: it does not trade, show prices or give investment advice.
+An Even Hub app for Even G2 smart glasses. Market Bell shows which of 12 major stock exchanges are open right now, and how long until the next opening or closing bell. It is an information tool only: it does not trade, show prices or give investment advice.
 
 ![Next event and your exchanges](docs/img/next.png)
 
@@ -15,11 +15,11 @@ An Even Hub app for Even G2 smart glasses. Market Bell shows which of the world'
 
 ## On the phone
 
-Choose your exchanges and turn on **Table view** for a four-column table.
+Choose your exchanges, a 12- or 24-hour clock, and turn on **Table view** for a four-column table. There is no account to create.
 
 ## Data
 
-Trading hours, lunch breaks, holidays and early closes for NYSE, TSX, London Stock Exchange, Xetra, Euronext Paris, SIX Swiss Exchange, Tokyo Stock Exchange, Hong Kong, Shanghai, NSE India, ASX and Korea Exchange come from each exchange's official calendar and are bundled in `src/data/exchanges.json`. Holidays are known through the end of 2027 for nine exchanges and through the end of 2026 for Shanghai, NSE India and Korea Exchange. After that date the app marks the day as uncertain.
+Trading hours, lunch breaks, holidays and early closes for NYSE, TSX, London Stock Exchange, Xetra, Euronext Paris, SIX Swiss Exchange, Tokyo Stock Exchange, Hong Kong, Shanghai, NSE India, ASX and Korea Exchange come from each exchange's official calendar and are bundled in `src/data/exchanges.json`. Holidays are known through the end of 2027 for nine exchanges and through the end of 2026 for Shanghai, NSE India and Korea Exchange. Times are worked out in each exchange's own time zone, so daylight saving changes are applied. Beyond an exchange's calendar, times are marked with `?` instead of being guessed.
 
 ## Privacy
 
