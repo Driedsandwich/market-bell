@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#232323" />
+    <title>Market Bell</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        background: #232323;
+        color: #E5E5E5;
+        font: 16px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+        touch-action: manipulation;
+        -webkit-text-size-adjust: 100%;
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      body { margin: 0; }
+      main { max-width: 640px; margin: auto; padding: 32px 20px 48px; }
+      h1 { margin: 0 0 20px; font-size: clamp(2rem, 8vw, 3rem); letter-spacing: -.04em; }
+      fieldset { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+      legend { padding: 0; margin: 0 0 10px; font-size: 1.125rem; font-weight: 650; }
+      #markets { display: grid; gap: 6px; }
+      #markets label {
+        display: grid;
+        grid-template-columns: 22px minmax(0, 1fr);
+        align-items: center;
+        gap: 12px;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid #626262;
+        border-radius: 8px;
+        background: #292929;
+        cursor: pointer;
+      }
+      #markets label:focus-within { outline: 2px solid #E5E5E5; outline-offset: 2px; }
+      input[type="checkbox"] { width: 20px; height: 20px; margin: 0; accent-color: #D4E3C8; }
+      .display-control {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 20px 0;
+      }
+      select, button {
+        font: inherit;
+        min-height: 44px;
+        min-width: 44px;
+        border: 1px solid #777;
+        border-radius: 8px;
+        padding: 8px 12px;
+        background: #2B2B2B;
+        color: inherit;
+      }
+      button { background: #D4E3C8; color: #232323; font-weight: 650; cursor: pointer; }
+      button:hover { background: #E2EDD9; }
+      fieldset:disabled { opacity: .6; }
+      :focus-visible { outline: 2px solid #D4E3C8; outline-offset: 3px; }
+      #status, #glasses-status { margin: 12px 0 0; }
+      #status:empty, #glasses-status:empty { display: none; }
+      footer { border-top: 1px solid #626262; margin: 24px 0 0; padding-top: 16px; }
+      footer p { margin: 0; }
+      #calendars { margin: 8px 0 0; padding-left: 1.25em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Market Bell</h1>
+      <form id="settings">
+        <fieldset id="preferences" disabled>
+          <legend>Exchanges on your glasses</legend>
+          <div id="markets"></div>
+          <label class="display-control" for="clock-format">
+            Your clock format
+            <select id="clock-format">
+              <option value="24">24-hour</option>
+              <option value="12">12-hour</option>
+            </select>
+          </label>
+          <label class="display-control" for="table-view">
+            Table view
+            <input id="table-view" type="checkbox" />
+          </label>
+          <button type="submit">Save settings</button>
+        </fieldset>
+      </form>
+      <p id="status" role="status">Loading settings…</p>
+      <p id="glasses-status" role="status"></p>
+      <footer>
+        <p>Information only. Not investment advice. Trading hours and holidays from each exchange's official calendar; holidays known through the dates below.</p>
+        <ul id="calendars"></ul>
+      </footer>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
