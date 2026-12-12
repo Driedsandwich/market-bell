@@ -21,9 +21,10 @@ test('NYSE is open on 2026-12-14 at 15:00Z', () => {
 test('NYSE is on holiday on 2026-12-25 and skips the weekend', () => {
   const market = state('NYSE', '2026-12-25T15:00:00Z')
   assert.equal(market.status, 'HOLIDAY')
-  assert.equal(formatMarket(market), 'closed today (Christmas)')
+  assert.equal(market.holiday.name, 'Christmas')
+  assert.equal(formatMarket(market), 'opens Mon 14:30')
   assert.equal(iso(market.next.at), '2026-12-28T14:30:00.000Z')
-  assert.equal(formatMarket(state('LSE', '2026-12-25T15:00:00Z')), 'closed today (Christmas Day)')
+  assert.equal(formatMarket(state('LSE', '2026-12-25T15:00:00Z')), 'opens Tue 08:00')
 })
 
 test('NYSE closes early on 2026-12-24 and then skips Christmas', () => {

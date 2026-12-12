@@ -158,8 +158,9 @@ export function formatEvent(event: MarketEvent, tz = 'UTC', hour12 = false): str
 }
 
 export function formatMarket(state: MarketState, tz = 'UTC', hour12 = false): string {
-  if (state.holiday) return `closed today (${state.holiday.name})`
+  // The status column already says HOLIDAY; long holiday names do not fit a 552 px row, so show the next event instead.
   if (state.next) return formatEvent(state.next, tz, hour12)
+  if (state.holiday) return 'closed today'
   return 'close time unknown'
 }
 
