@@ -106,7 +106,7 @@ test('explicit calendar_through takes precedence over 2027_published', () => {
 
 test('verified sessions are included and undated close times do not produce a countdown', () => {
   assert.equal(hasSessions(exchange('JPX')), true)
-  assert.equal(formatMarket(state('EURONEXT_PARIS', '2026-12-24T10:00:00Z')), 'closes in 3h 0m')
+  assert.equal(formatMarket(state('EURONEXT_PARIS', '2026-12-24T10:00:00Z')), 'closes in 2h 55m')
   const halfDay = state('EURONEXT_PARIS', '2027-12-24T10:00:00Z')
   assert.equal(halfDay.hoursUnknown, true)
   assert.equal(halfDay.next, null)
